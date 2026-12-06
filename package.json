@@ -1,0 +1,63 @@
+{
+  "name": "xingchi-turn-guard",
+  "version": "1.0.1-continuity.1",
+  "description": "Magpie turn-limit guard with complete Responses history archival for long-task continuity.",
+  "type": "module",
+  "files": [
+    "turn-guard.middleware.js",
+    "page",
+    "LICENSE",
+    "README.md",
+    "VALIDATION.md"
+  ],
+  "keywords": [
+    "magpie",
+    "magpie-middleware",
+    "codex",
+    "xingchi",
+    "compaction",
+    "handoff",
+    "turn-limit"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "middleware": "./turn-guard.middleware.js",
+    "icon": "page/icon.svg",
+    "page": {
+      "title": "Turn Guard",
+      "titles": {
+        "zh": "百轮守护",
+        "zh-TW": "百輪守護"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg"
+    },
+    "permissions": [
+      "providers:list"
+    ],
+    "options": {
+      "enabled": true,
+      "mode": "checkpoint",
+      "maxTurns": 85,
+      "keepRecentTurns": 30,
+      "handoffKeepTurns": 12,
+      "providers": [
+        "xingchiapi"
+      ],
+      "hostPatterns": [
+        "xingchiapi.com"
+      ],
+      "rotateCacheKey": true,
+      "maxDigestChars": 18000,
+      "logCompactions": true
+    }
+  },
+  "scripts": {
+    "test": "node tests/regression.mjs"
+  },
+  "repository": {
+    "url": "https://github.com/287677458-netizen/xingchi-turn-guard-continuity.git",
+    "type": "git"
+  },
+  "homepage": "https://github.com/287677458-netizen/xingchi-turn-guard-continuity#readme"
+}
